@@ -30,8 +30,13 @@ from qiskit.primitives.containers.sampler_pub import SamplerPub
 from qiskit.transpiler.target import Target
 from qiskit_ibm_runtime.models import BackendConfiguration, BackendProperties
 from qiskit_ibm_runtime.utils.backend_converter import convert_to_target
-from qiskit_ibm_runtime.utils.json import RuntimeEncoder
-from qiskit_ibm_runtime.utils.result_decoder import ResultDecoder
+
+try:
+    from qiskit_ibm_runtime import RuntimeEncoder
+    from qiskit_ibm_runtime.decoders.result_decoder import ResultDecoder
+except ImportError:  # qiskit-ibm-runtime < 0.48
+    from qiskit_ibm_runtime.utils.json import RuntimeEncoder
+    from qiskit_ibm_runtime.utils.result_decoder import ResultDecoder
 
 from prefect_qiskit.exceptions import RuntimeJobFailure
 from prefect_qiskit.models import JOB_STATUS, JobMetrics
